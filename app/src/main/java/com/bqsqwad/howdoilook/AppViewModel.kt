@@ -69,11 +69,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             Products.REMOVE_ADS -> { repo.setRemoveAds(); say("Ads removed. Enjoy the calm ✨") }
             Products.DEEP_REPORT -> {
                 val id = pendingDeep
-                if (id != null) { repo.updateLook(id) { it.copy(deep = true) }; pendingDeep = null; say("Deep Style Report unlocked!") }
-                else { repo.addCredits(1); say("1 report credit added.") }
+                repo.addShares(1)
+                if (id != null) { repo.updateLook(id) { it.copy(deep = true) }; pendingDeep = null; say("Deep Style Report unlocked! You can share 1 look.") }
+                else { repo.addCredits(1); say("1 report credit and 1 share added.") }
             }
-            Products.REPORT_PACK_5 -> { repo.addCredits(5); say("5 report credits added!") }
+            Products.REPORT_PACK_5 -> { repo.addCredits(5); repo.addShares(5); say("5 report credits and 5 shares added!") }
         }
+    }
+
+    /** Premium shares freely; report buyers use one of the shares their purchase included. */
+    fun share(context: android.content.Context, look: Look, withPhoto: Boolean) = viewModelScope.launch {
+        val p = repo.prefs.first()
+        if (p.premium || repo.consumeShare()) com.bqsqwad.howdoilook.ui.ShareCard.share(context, look, withPhoto)
+        else say("You have no shares left. Buy a report pack or go Premium to share.")
     }
 
     fun buy(activity: Activity, product: String) { billing.launch(activity, product) }

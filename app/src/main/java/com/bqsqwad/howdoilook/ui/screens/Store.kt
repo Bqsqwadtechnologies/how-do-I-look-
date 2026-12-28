@@ -51,7 +51,7 @@ private val planRows = listOf(
     PlanRow(Icons.Rounded.Block, "No ads, ever", null, "✓"),
     PlanRow(Icons.Rounded.AutoAwesome, "All Pro modes: Owambe, Wedding, Date Night, Streetwear", "Try", "✓"),
     PlanRow(Icons.Rounded.Insights, "Unlimited Deep Style Reports", "Pay each", "✓"),
-    PlanRow(Icons.Rounded.IosShare, "Share your looks and score cards", null, "✓"),
+    PlanRow(Icons.Rounded.IosShare, "Share your looks and score cards", "Per pack", "✓"),
     PlanRow(Icons.Rounded.CalendarMonth, "7-day glow-up plan on every look", null, "✓"),
     PlanRow(Icons.Rounded.Palette, "Perfect colour pairings for each outfit", null, "✓"),
 )
@@ -110,7 +110,7 @@ fun StoreScreen(vm: AppViewModel, nav: NavHostController) {
                     Spacer(Modifier.height(22.dp))
                     Text("OTHER OPTIONS", style = MaterialTheme.typography.labelSmall, color = C.Faint, modifier = Modifier.fillMaxWidth())
                     Spacer(Modifier.height(8.dp))
-                    SmallOffer("5 Deep Reports", "Use them on any look", prices[Products.REPORT_PACK_5], waitedLong) { buy(Products.REPORT_PACK_5) }
+                    SmallOffer("5 Deep Reports + 5 shares", "Use them on any look, share 5 times", prices[Products.REPORT_PACK_5], waitedLong) { buy(Products.REPORT_PACK_5) }
                     Spacer(Modifier.height(8.dp))
                     if (!prefs.removeAds) SmallOffer("Remove Ads", "Ads only. Pro modes, reports and sharing stay locked.", prices[Products.REMOVE_ADS], waitedLong) { buy(Products.REMOVE_ADS) }
                     else Text("Ads are removed on this device ✓", style = MaterialTheme.typography.bodyMedium, color = C.Mint)

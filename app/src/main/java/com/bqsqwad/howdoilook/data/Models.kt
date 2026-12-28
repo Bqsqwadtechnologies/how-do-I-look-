@@ -72,6 +72,8 @@ data class Prefs(
     val premium: Boolean = false,
     val removeAds: Boolean = false,
     val reportCredits: Int = 0,
+    /** Shares bought with a Deep Report (1) or the 5-pack (5). Premium shares without limit. */
+    val shareCredits: Int = 0,
     val streak: Int = 0,
     val lastDay: Long = 0,
     val ratingsTotal: Int = 0,
@@ -83,4 +85,5 @@ data class Prefs(
     val rated: Boolean = false,
 ) {
     val adFree get() = premium || removeAds
+    val canShare get() = premium || shareCredits > 0
 }

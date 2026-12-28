@@ -36,7 +36,6 @@ import com.bqsqwad.howdoilook.data.Areas
 import com.bqsqwad.howdoilook.data.Content
 import com.bqsqwad.howdoilook.data.DeepReport
 import com.bqsqwad.howdoilook.data.Look
-import com.bqsqwad.howdoilook.ui.ShareCard
 import com.bqsqwad.howdoilook.ui.activity
 import com.bqsqwad.howdoilook.ui.components.*
 import com.bqsqwad.howdoilook.ui.rate
@@ -59,8 +58,8 @@ fun ResultScreen(vm: AppViewModel, id: String, nav: NavHostController) {
     val newBadges = (state as? AppViewModel.Analysis.Done)?.takeIf { it.id == id }?.newBadges.orEmpty()
     var shareAsk by remember { mutableStateOf(false) }
     var shareLocked by remember { mutableStateOf(false) }
-    // Sharing is a Premium (lifetime) feature.
-    fun askShare() { if (p.premium) shareAsk = true else shareLocked = true }
+    // Premium shares without limit; a Deep Report gives 1 share and the 5-pack gives 5.
+    fun askShare() { if (p.canShare) shareAsk = true else shareLocked = true }
     var confirmDelete by remember { mutableStateOf(false) }
     val unlocked = look.deep || p.premium
 
@@ -136,7 +135,7 @@ fun ResultScreen(vm: AppViewModel, id: String, nav: NavHostController) {
                 BigButton("Rate another look", Modifier.fillMaxWidth(), Icons.Rounded.CameraAlt) { vm.resetAnalysis(); nav.popBackStack(); nav.rate(look.modeEnum) }
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    OutlineButton(if (p.premium) "Share" else "Share 👑", Modifier.weight(1f), Icons.Rounded.IosShare) { askShare() }
+                    OutlineButton(when { p.premium -> "Share"; p.shareCredits > 0 -> "Share (${p.shareCredits} left)"; else -> "Share 👑" }, Modifier.weight(1f), Icons.Rounded.IosShare) { askShare() }
                     OutlineButton("Compare", Modifier.weight(1f), Icons.AutoMirrored.Rounded.CompareArrows) { nav.navigate("compare") }
                 }
                 Spacer(Modifier.height(16.dp))
@@ -150,15 +149,16 @@ fun ResultScreen(vm: AppViewModel, id: String, nav: NavHostController) {
     if (shareAsk) AlertDialog(
         onDismissRequest = { shareAsk = false }, containerColor = C.Bg3,
         title = { Text("Share your look") },
-        text = { Text("Include your photo on the share card, or share just your score and vibe?") },
-        confirmButton = { TextButton({ shareAsk = false; ShareCard.share(ctx, look, true) }) { Text("With photo") } },
-        dismissButton = { TextButton({ shareAsk = false; ShareCard.share(ctx, look, false) }) { Text("Score only") } },
+        text = { Text("Include your photo on the share card, or share just your score and vibe?" +
+            if (p.premium) "" else "\n\nThis uses 1 of your ${p.shareCredits} share${if (p.shareCredits == 1) "" else "s"}.") },
+        confirmButton = { TextButton({ shareAsk = false; vm.share(ctx, look, true) }) { Text("With photo") } },
+        dismissButton = { TextButton({ shareAsk = false; vm.share(ctx, look, false) }) { Text("Score only") } },
     )
     if (shareLocked) AlertDialog(
         onDismissRequest = { shareLocked = false }, containerColor = C.Bg3,
         icon = { Icon(Icons.Rounded.WorkspacePremium, null, tint = C.Gold) },
-        title = { Text("Sharing is a Premium feature") },
-        text = { Text("Go Premium to share your looks and score cards with friends. You also get no ads, every Pro mode and unlimited Deep Style Reports, with one payment.") },
+        title = { Text("Unlock sharing") },
+        text = { Text("Go Premium to share your looks as often as you like, plus no ads, every Pro mode and unlimited Deep Style Reports, with one payment.\n\nOr buy a Deep Report (1 share) or the 5-report pack (5 shares).") },
         confirmButton = { TextButton({ shareLocked = false; nav.navigate("store") }) { Text("See Premium", color = C.Gold) } },
         dismissButton = { TextButton({ shareLocked = false }) { Text("Not now") } },
     )

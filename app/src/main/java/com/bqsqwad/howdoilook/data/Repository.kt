@@ -27,6 +27,7 @@ class Repository(private val context: Context) {
         val premium = booleanPreferencesKey("premium")
         val removeAds = booleanPreferencesKey("remove_ads")
         val credits = intPreferencesKey("report_credits")
+        val shares = intPreferencesKey("share_credits")
         val streak = intPreferencesKey("streak")
         val lastDay = longPreferencesKey("last_day")
         val total = intPreferencesKey("ratings_total")
@@ -43,7 +44,7 @@ class Repository(private val context: Context) {
         Prefs(
             onboarded = p[K.onboarded] ?: false, name = p[K.name] ?: "",
             premium = p[K.premium] ?: false, removeAds = p[K.removeAds] ?: false,
-            reportCredits = p[K.credits] ?: 0, streak = p[K.streak] ?: 0, lastDay = p[K.lastDay] ?: 0,
+            reportCredits = p[K.credits] ?: 0, shareCredits = p[K.shares] ?: 0, streak = p[K.streak] ?: 0, lastDay = p[K.lastDay] ?: 0,
             ratingsTotal = p[K.total] ?: 0, styleType = p[K.styleType] ?: "", undertone = p[K.undertone] ?: "",
             reminders = p[K.reminders] ?: true,
             challengeDays = p[K.challenge].orEmpty().mapNotNull { it.toLongOrNull() }.toSet(),
@@ -62,6 +63,7 @@ class Repository(private val context: Context) {
     suspend fun setPremium() = edit { it[K.premium] = true }
     suspend fun setRemoveAds() = edit { it[K.removeAds] = true }
     suspend fun addCredits(n: Int) = edit { it[K.credits] = (it[K.credits] ?: 0) + n }
+    suspend fun addShares(n: Int) = edit { it[K.shares] = (it[K.shares] ?: 0) + n }
     suspend fun setStyleType(id: String) = edit { it[K.styleType] = id; it[K.badges] = it[K.badges].orEmpty() + "quiz" }
     suspend fun setUndertone(id: String) = edit { it[K.undertone] = id; it[K.badges] = it[K.badges].orEmpty() + "palette" }
     suspend fun setReminders(on: Boolean) = edit { it[K.reminders] = on }
@@ -113,18 +115,26 @@ class Repository(private val context: Context) {
     suspend fun clearAll() {
         File(context.filesDir, "looks").deleteRecursively()
         edit { p ->
-            val keep = listOf(K.premium, K.removeAds, K.credits).associateWith { p[it] }
+            val keep = listOf(K.premium, K.removeAds, K.credits, K.shares).associateWith { p[it] }
             p.clear()
             p[K.onboarded] = true
             (keep[K.premium] as Boolean?)?.let { p[K.premium] = it }
             (keep[K.removeAds] as Boolean?)?.let { p[K.removeAds] = it }
             (keep[K.credits] as Int?)?.let { p[K.credits] = it }
+            (keep[K.shares] as Int?)?.let { p[K.shares] = it }
         }
     }
 
     suspend fun consumeCredit(): Boolean {
         var ok = false
         edit { p -> val c = p[K.credits] ?: 0; if (c > 0) { p[K.credits] = c - 1; ok = true } }
+        return ok
+    }
+
+    /** Uses one paid share. Returns false when none are left. */
+    suspend fun consumeShare(): Boolean {
+        var ok = false
+        edit { p -> val c = p[K.shares] ?: 0; if (c > 0) { p[K.shares] = c - 1; ok = true } }
         return ok
     }
 
