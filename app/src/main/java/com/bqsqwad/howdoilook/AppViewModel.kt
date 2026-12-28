@@ -115,9 +115,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             when (how) {
                 "credit" -> if (repo.consumeCredit()) { repo.updateLook(look.id) { it.copy(deep = true) }; say("Deep Style Report unlocked!") }
-                "ad" -> Ads.showRewarded(activity, onReward = {
-                    viewModelScope.launch { repo.updateLook(look.id) { it.copy(deep = true) }; say("Deep Style Report unlocked!") }
-                }, onUnavailable = { say("No video available right now — try again shortly.") })
                 else -> { pendingDeep = look.id; buy(activity, Products.DEEP_REPORT) }
             }
         }

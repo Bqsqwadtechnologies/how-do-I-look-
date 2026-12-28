@@ -84,6 +84,9 @@ data class Prefs(
     val proTrials: Set<String> = emptySet(),
     val rated: Boolean = false,
 ) {
-    val adFree get() = premium || removeAds
+    /** A Deep Report or 5-pack still has reports or shares left. */
+    val packActive get() = reportCredits > 0 || shareCredits > 0
+    /** No ads and no video before rating: Premium, Remove Ads, or an active pack. */
+    val adFree get() = premium || removeAds || packActive
     val canShare get() = premium || shareCredits > 0
 }

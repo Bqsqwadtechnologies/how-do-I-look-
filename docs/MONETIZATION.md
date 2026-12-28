@@ -3,15 +3,20 @@
 ## Ads (Google AdMob)
 | Format | Where | Rules |
 |---|---|---|
-| Banner (adaptive) | Inside Home and Lookbook (never on camera or results) | Hidden for Premium / Remove Ads |
-| Interstitial | After a rating result | At most every 2nd rating, never more than once per 2 minutes, never on the first rating |
-| Rewarded | "Watch a short ad" | Unlocks one Pro-mode try or one Deep Report |
+| Banner (adaptive) | Inside Home and Lookbook (never on camera or results) | Hidden for ad-free users |
+| Native Advanced | One card on Home, styled like the app, marked "Ad" | Hidden for ad-free users |
+| Rewarded | Before a rating, free users choose: watch a video **or** buy the 5-pack / Premium. Also unlocks one Pro-mode try | Always the user's choice |
+| Interstitial | Only a fallback when the user chose "watch a video" but no rewarded video is available | — |
+
+Deep Style Reports are **paid only**: a report credit, a single `deep_report` purchase, or Premium. No free video unlock.
+
+**Ad-free users** = Premium, Remove Ads, or anyone with an active pack (report credits or shares left). They skip the video before rating. When a pack runs out, ads come back.
 
 Consent is collected with Google UMP before ads load; users can change it in **Me → Ad privacy choices**.
 
-The code ships with Google's **test** ad IDs. For real income, create an AdMob app + 3 ad units and add these GitHub repository secrets (Settings → Secrets and variables → Actions):
+The code ships with Google's **test** ad IDs. For real income, create an AdMob app + 4 ad units and add these GitHub repository secrets (Settings → Secrets and variables → Actions):
 
-`HDIL_ADMOB_APP_ID`, `HDIL_ADMOB_BANNER_ID`, `HDIL_ADMOB_INTERSTITIAL_ID`, `HDIL_ADMOB_REWARDED_ID`
+`HDIL_ADMOB_APP_ID`, `HDIL_ADMOB_BANNER_ID`, `HDIL_ADMOB_INTERSTITIAL_ID`, `HDIL_ADMOB_REWARDED_ID`, `HDIL_ADMOB_NATIVE_ID`
 
 Also add `app-ads.txt` to your developer website as AdMob instructs.
 

@@ -33,6 +33,7 @@ import androidx.navigation.NavHostController
 import com.bqsqwad.howdoilook.AppViewModel
 import com.bqsqwad.howdoilook.R
 import com.bqsqwad.howdoilook.ads.BannerAd
+import com.bqsqwad.howdoilook.ads.NativeAdCard
 import com.bqsqwad.howdoilook.data.Content
 import com.bqsqwad.howdoilook.data.Look
 import com.bqsqwad.howdoilook.data.Mode
@@ -107,6 +108,8 @@ fun HomeTab(vm: AppViewModel, nav: NavHostController, onTab: (Int) -> Unit) {
                 items(looks.take(10), key = { it.id }) { l -> LookThumb(l, Modifier.width(140.dp)) { nav.navigate("result/${l.id}") } }
             }
         }
+
+        if (!prefs.adFree) { Spacer(Modifier.height(18.dp)); NativeAdCard() }
 
         SectionTitle("Level up")
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

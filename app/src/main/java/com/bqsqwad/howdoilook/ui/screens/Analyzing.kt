@@ -27,15 +27,12 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.bqsqwad.howdoilook.AppViewModel
-import com.bqsqwad.howdoilook.ads.Ads
-import com.bqsqwad.howdoilook.ui.activity
 import com.bqsqwad.howdoilook.ui.components.*
 import com.bqsqwad.howdoilook.ui.theme.C
 import kotlinx.coroutines.async
@@ -46,7 +43,6 @@ private val steps = listOf("Reading light & clarity", "Finding your best angle",
 @Composable
 fun AnalyzingScreen(vm: AppViewModel, nav: NavHostController) {
     val state by vm.analysis.collectAsStateWithLifecycle()
-    val ctx = LocalContext.current
     var step by remember { mutableIntStateOf(0) }
     val running = state as? AppViewModel.Analysis.Running
     LaunchedEffect(running) {
@@ -60,7 +56,7 @@ fun AnalyzingScreen(vm: AppViewModel, nav: NavHostController) {
             is AppViewModel.Analysis.Done -> {
                 step = steps.size
                 val go = { nav.navigate("result/${s.id}") { popUpTo("analyzing") { inclusive = true } } }
-                ctx.activity()?.let { Ads.afterRating(it) { go() } } ?: go()
+                go()
             }
             AppViewModel.Analysis.Idle -> nav.popBackStack()
             else -> Unit

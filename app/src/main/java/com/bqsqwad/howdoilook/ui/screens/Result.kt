@@ -30,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.bqsqwad.howdoilook.AppViewModel
-import com.bqsqwad.howdoilook.ads.Ads
 import com.bqsqwad.howdoilook.billing.Products
 import com.bqsqwad.howdoilook.data.Areas
 import com.bqsqwad.howdoilook.data.Content
@@ -185,7 +184,6 @@ fun BulletRow(icon: androidx.compose.ui.graphics.vector.ImageVector, tint: Color
 private fun DeepLocked(vm: AppViewModel, look: Look, credits: Int, nav: NavHostController) {
     val ctx = LocalContext.current
     val prices by vm.prices.collectAsStateWithLifecycle()
-    val reward by Ads.rewardReady.collectAsStateWithLifecycle()
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp))) {
         Column(Modifier.fillMaxWidth().blur(10.dp).alpha(0.55f).padding(4.dp)) {
             DeepReportView(look, preview = true)
@@ -207,8 +205,6 @@ private fun DeepLocked(vm: AppViewModel, look: Look, credits: Int, nav: NavHostC
             BigButton(prices[Products.DEEP_REPORT]?.let { "Unlock for $it" } ?: "Unlock this report", Modifier.fillMaxWidth(), Icons.Rounded.LockOpen, brush = C.GoldBrush, textColor = Color(0xFF3A2500)) {
                 ctx.activity()?.let { vm.unlockDeep(it, look, "buy") }
             }
-            Spacer(Modifier.height(8.dp))
-            OutlineButton(if (reward) "Watch a video — free" else "Free video loading…", Modifier.fillMaxWidth(), Icons.Rounded.PlayCircle) { ctx.activity()?.let { vm.unlockDeep(it, look, "ad") } }
             Spacer(Modifier.height(8.dp))
             Text("Or go Premium for unlimited reports →", style = MaterialTheme.typography.labelLarge, color = C.Gold, modifier = Modifier.clickable { nav.navigate("store") }.padding(6.dp))
         }

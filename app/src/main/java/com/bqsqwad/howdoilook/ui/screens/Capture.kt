@@ -38,7 +38,12 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.bqsqwad.howdoilook.AppViewModel
+import com.bqsqwad.howdoilook.BuildConfig
+import com.bqsqwad.howdoilook.ads.Ads
+import com.bqsqwad.howdoilook.billing.Products
 import com.bqsqwad.howdoilook.data.Mode
 import com.bqsqwad.howdoilook.ui.activity
 import com.bqsqwad.howdoilook.ui.components.*
@@ -52,7 +57,12 @@ fun CaptureScreen(vm: AppViewModel, initial: Mode, nav: NavHostController) {
     val prefs by vm.prefs.collectAsStateWithLifecycle()
     val unlocked = prefs?.let { !mode.pro || it.premium || mode.name in it.proTrials } ?: false
     var camUri by remember { mutableStateOf<Uri?>(null) }
-    fun go(uri: Uri) { vm.startAnalysis(uri, mode); nav.navigate("analyzing") { popUpTo("capture/{mode}") { inclusive = true } } }
+    fun start(uri: Uri) { vm.startAnalysis(uri, mode); nav.navigate("analyzing") { popUpTo("capture/{mode}") { inclusive = true } } }
+    // Paying users (Premium, Remove Ads, active pack) go straight in. Free users choose: video or buy.
+    var waiting by remember { mutableStateOf<Uri?>(null) }
+    fun go(uri: Uri) { if (prefs?.adFree == true) start(uri) else waiting = uri }
+    // A purchase made from the choice sheet makes the user ad-free: continue straight to the rating.
+    LaunchedEffect(prefs?.adFree) { val u = waiting; if (prefs?.adFree == true && u != null) { waiting = null; start(u) } }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let(::go) }
     val shoot = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) camUri?.let(::go) }
     fun camera() {
@@ -60,6 +70,20 @@ fun CaptureScreen(vm: AppViewModel, initial: Mode, nav: NavHostController) {
         val u = FileProvider.getUriForFile(ctx, ctx.packageName + ".files", f)
         camUri = u
         runCatching { shoot.launch(u) }.onFailure { vm.say("No camera app found — choose from your gallery instead.") }
+    }
+
+    waiting?.let { uri ->
+        StartChoice(vm,
+            onWatch = {
+                waiting = null
+                ctx.activity()?.let { a -> Ads.watchToStart(a, start = { start(uri) }, skipped = { waiting = uri; vm.say("Watch the full video to start, or pick a pack.") }) } ?: start(uri)
+            },
+            onBuy = { id ->
+                if (vm.prices.value[id] == null) { vm.billing.connect(); vm.say("Getting the price from ${BuildConfig.STORE_NAME}… please try again in a moment.") }
+                else ctx.activity()?.let { vm.buy(it, id) }
+            },
+            onClose = { waiting = null },
+        )
     }
 
     Aurora {
@@ -124,6 +148,73 @@ fun CaptureScreen(vm: AppViewModel, initial: Mode, nav: NavHostController) {
                     BigButton("Unlock everything with Premium", Modifier.fillMaxWidth(), Icons.Rounded.WorkspacePremium, brush = C.GoldBrush, textColor = Color(0xFF3A2500)) { nav.navigate("store") }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun StartChoice(vm: AppViewModel, onWatch: () -> Unit, onBuy: (String) -> Unit, onClose: () -> Unit) {
+    val prices by vm.prices.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { vm.billing.connect() }
+    val gold = Color(0xFF3A2500)
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Column(
+            Modifier.padding(horizontal = 18.dp).fillMaxWidth().clip(RoundedCornerShape(30.dp)).background(C.Bg3)
+                .border(1.dp, Brush.linearGradient(listOf(C.Gold.copy(alpha = 0.7f), C.Sky.copy(alpha = 0.3f))), RoundedCornerShape(30.dp))
+                .padding(22.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Box(Modifier.size(60.dp).clip(CircleShape).background(C.GoldBrush), contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.AutoAwesome, null, tint = gold, modifier = Modifier.size(30.dp))
+            }
+            Spacer(Modifier.height(12.dp))
+            Text("Your look is ready to rate", style = MaterialTheme.typography.headlineSmall, color = C.Text, textAlign = TextAlign.Center)
+            Text("Choose how you'd like to continue", style = MaterialTheme.typography.bodyMedium, color = C.Muted, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(18.dp))
+
+            // Best value: the 5-pack.
+            Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Brush.linearGradient(listOf(C.Gold.copy(alpha = 0.22f), C.Gold.copy(alpha = 0.06f))))
+                    .border(1.5.dp, C.GoldBrush, RoundedCornerShape(22.dp)).padding(16.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("5 Deep Reports", style = MaterialTheme.typography.titleMedium, color = C.Text, modifier = Modifier.weight(1f))
+                    Pill("BEST VALUE", C.Gold, Icons.Rounded.Star)
+                }
+                Spacer(Modifier.height(8.dp))
+                listOf("No ads and no videos while you have reports", "5 full Deep Style Reports", "Share your looks 5 times").forEach {
+                    Row(Modifier.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.CheckCircle, null, tint = C.Gold, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(8.dp))
+                        Text(it, style = MaterialTheme.typography.bodySmall, color = C.Text)
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+                BigButton(prices[Products.REPORT_PACK_5]?.let { "Get 5 reports · $it" } ?: "Loading price…", Modifier.fillMaxWidth(), Icons.Rounded.Bolt,
+                    brush = C.GoldBrush, textColor = gold) { onBuy(Products.REPORT_PACK_5) }
+            }
+            Spacer(Modifier.height(10.dp))
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(C.Surface).border(1.dp, C.Stroke, RoundedCornerShape(18.dp))
+                    .clickable { onBuy(Products.PREMIUM) }.padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Rounded.WorkspacePremium, null, tint = C.Gold); Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("Premium Lifetime", style = MaterialTheme.typography.titleSmall, color = C.Text)
+                    Text("No ads ever · everything unlocked", style = MaterialTheme.typography.bodySmall, color = C.Muted)
+                }
+                Text(prices[Products.PREMIUM] ?: "…", style = MaterialTheme.typography.labelLarge, color = C.Gold)
+            }
+            Spacer(Modifier.height(14.dp))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f).height(1.dp).background(C.Stroke))
+                Text("  or  ", style = MaterialTheme.typography.labelMedium, color = C.Faint)
+                Box(Modifier.weight(1f).height(1.dp).background(C.Stroke))
+            }
+            Spacer(Modifier.height(14.dp))
+            OutlineButton("Watch a short video — free", Modifier.fillMaxWidth(), Icons.Rounded.PlayCircle) { onWatch() }
+            Spacer(Modifier.height(6.dp))
+            Text("Not now", style = MaterialTheme.typography.labelLarge, color = C.Muted, modifier = Modifier.clickable(onClick = onClose).padding(10.dp))
         }
     }
 }

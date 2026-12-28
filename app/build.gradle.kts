@@ -20,6 +20,7 @@ val admobApp = cfg("HDIL_ADMOB_APP_ID", "ca-app-pub-3940256099942544~3347511713"
 val admobBanner = cfg("HDIL_ADMOB_BANNER_ID", "ca-app-pub-3940256099942544/9214589741")
 val admobInterstitial = cfg("HDIL_ADMOB_INTERSTITIAL_ID", "ca-app-pub-3940256099942544/1033173712")
 val admobRewarded = cfg("HDIL_ADMOB_REWARDED_ID", "ca-app-pub-3940256099942544/5224354917")
+val admobNative = cfg("HDIL_ADMOB_NATIVE_ID", "ca-app-pub-3940256099942544/2247696110")
 
 android {
     namespace = "com.bqsqwad.howdoilook"
@@ -36,6 +37,7 @@ android {
         buildConfigField("String", "ADMOB_BANNER", "\"$admobBanner\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL", "\"$admobInterstitial\"")
         buildConfigField("String", "ADMOB_REWARDED", "\"$admobRewarded\"")
+        buildConfigField("String", "ADMOB_NATIVE", "\"$admobNative\"")
     }
 
     flavorDimensions += "store"

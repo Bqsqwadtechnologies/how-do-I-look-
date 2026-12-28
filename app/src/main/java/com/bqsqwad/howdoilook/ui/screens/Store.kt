@@ -110,7 +110,7 @@ fun StoreScreen(vm: AppViewModel, nav: NavHostController) {
                     Spacer(Modifier.height(22.dp))
                     Text("OTHER OPTIONS", style = MaterialTheme.typography.labelSmall, color = C.Faint, modifier = Modifier.fillMaxWidth())
                     Spacer(Modifier.height(8.dp))
-                    SmallOffer("5 Deep Reports + 5 shares", "Use them on any look, share 5 times", prices[Products.REPORT_PACK_5], waitedLong) { buy(Products.REPORT_PACK_5) }
+                    SmallOffer("5 Deep Reports + 5 shares", "No ads until they run out · share 5 times", prices[Products.REPORT_PACK_5], waitedLong) { buy(Products.REPORT_PACK_5) }
                     Spacer(Modifier.height(8.dp))
                     if (!prefs.removeAds) SmallOffer("Remove Ads", "Ads only. Pro modes, reports and sharing stay locked.", prices[Products.REMOVE_ADS], waitedLong) { buy(Products.REMOVE_ADS) }
                     else Text("Ads are removed on this device ✓", style = MaterialTheme.typography.bodyMedium, color = C.Mint)

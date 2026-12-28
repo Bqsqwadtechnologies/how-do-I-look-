@@ -24,6 +24,7 @@ jobs:
       HDIL_ADMOB_BANNER_ID: ${{ secrets.HDIL_ADMOB_BANNER_ID }}
       HDIL_ADMOB_INTERSTITIAL_ID: ${{ secrets.HDIL_ADMOB_INTERSTITIAL_ID }}
       HDIL_ADMOB_REWARDED_ID: ${{ secrets.HDIL_ADMOB_REWARDED_ID }}
+      HDIL_ADMOB_NATIVE_ID: ${{ secrets.HDIL_ADMOB_NATIVE_ID }}
     steps:
       - uses: actions/checkout@v5
       - name: Validate version code
