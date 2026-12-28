@@ -18,7 +18,7 @@ private val privacy = listOf(
     "No account" to "There is no sign-up or login. We don't collect your name, email or contacts. The optional first name you enter stays on your device.",
     "Advertising" to "The free version shows ads from Google AdMob. AdMob may use your device's advertising ID and collect usage data to show and measure ads, with your consent where the law requires it. You can change your choice in Me → Ad privacy choices, or remove ads with a purchase.",
     "Purchases" to "Payments are processed by Google Play or the Amazon Appstore. We never see your card details.",
-    "Sharing" to "A share card is only created when you tap Share, and you choose whether it includes your photo.",
+    "Sharing" to "Sharing is a Premium feature. A share card is only created when you tap Share, and you choose whether it includes your photo.",
     "Children" to "The app is intended for people aged 13 and over.",
     "Delete your data" to "Me → Delete all my data removes every look, photo and progress record from your phone. Uninstalling the app also removes everything.",
     "Contact" to "$SUPPORT_EMAIL\nFull policy: $PRIVACY_URL",

@@ -4,6 +4,7 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -57,6 +58,9 @@ fun ResultScreen(vm: AppViewModel, id: String, nav: NavHostController) {
     val state by vm.analysis.collectAsStateWithLifecycle()
     val newBadges = (state as? AppViewModel.Analysis.Done)?.takeIf { it.id == id }?.newBadges.orEmpty()
     var shareAsk by remember { mutableStateOf(false) }
+    var shareLocked by remember { mutableStateOf(false) }
+    // Sharing is a Premium (lifetime) feature.
+    fun askShare() { if (p.premium) shareAsk = true else shareLocked = true }
     var confirmDelete by remember { mutableStateOf(false) }
     val unlocked = look.deep || p.premium
 
@@ -70,7 +74,7 @@ fun ResultScreen(vm: AppViewModel, id: String, nav: NavHostController) {
                     Spacer(Modifier.weight(1f))
                     IconCircle(if (look.favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, if (look.favorite) C.Rose else C.Text, desc = "Favourite") { vm.toggleFavorite(look.id) }
                     Spacer(Modifier.width(8.dp))
-                    IconCircle(Icons.Rounded.IosShare, desc = "Share") { shareAsk = true }
+                    IconCircle(Icons.Rounded.IosShare, desc = "Share") { askShare() }
                     Spacer(Modifier.width(8.dp))
                     IconCircle(Icons.Rounded.DeleteOutline, desc = "Delete") { confirmDelete = true }
                 }
@@ -132,8 +136,8 @@ fun ResultScreen(vm: AppViewModel, id: String, nav: NavHostController) {
                 BigButton("Rate another look", Modifier.fillMaxWidth(), Icons.Rounded.CameraAlt) { vm.resetAnalysis(); nav.popBackStack(); nav.rate(look.modeEnum) }
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    OutlineButton("Share", Modifier.weight(1f), Icons.Rounded.IosShare) { shareAsk = true }
-                    OutlineButton("Compare", Modifier.weight(1f), Icons.Rounded.CompareArrows) { nav.navigate("compare") }
+                    OutlineButton(if (p.premium) "Share" else "Share 👑", Modifier.weight(1f), Icons.Rounded.IosShare) { askShare() }
+                    OutlineButton("Compare", Modifier.weight(1f), Icons.AutoMirrored.Rounded.CompareArrows) { nav.navigate("compare") }
                 }
                 Spacer(Modifier.height(16.dp))
                 Text("For fun and style inspiration only — not a measure of your worth or attractiveness. You are already enough. 💙",
@@ -149,6 +153,14 @@ fun ResultScreen(vm: AppViewModel, id: String, nav: NavHostController) {
         text = { Text("Include your photo on the share card, or share just your score and vibe?") },
         confirmButton = { TextButton({ shareAsk = false; ShareCard.share(ctx, look, true) }) { Text("With photo") } },
         dismissButton = { TextButton({ shareAsk = false; ShareCard.share(ctx, look, false) }) { Text("Score only") } },
+    )
+    if (shareLocked) AlertDialog(
+        onDismissRequest = { shareLocked = false }, containerColor = C.Bg3,
+        icon = { Icon(Icons.Rounded.WorkspacePremium, null, tint = C.Gold) },
+        title = { Text("Sharing is a Premium feature") },
+        text = { Text("Go Premium to share your looks and score cards with friends. You also get no ads, every Pro mode and unlimited Deep Style Reports, with one payment.") },
+        confirmButton = { TextButton({ shareLocked = false; nav.navigate("store") }) { Text("See Premium", color = C.Gold) } },
+        dismissButton = { TextButton({ shareLocked = false }) { Text("Not now") } },
     )
     if (confirmDelete) AlertDialog(
         onDismissRequest = { confirmDelete = false }, containerColor = C.Bg3,
@@ -192,7 +204,7 @@ private fun DeepLocked(vm: AppViewModel, look: Look, credits: Int, nav: NavHostC
                 BigButton("Use 1 credit ($credits left)", Modifier.fillMaxWidth(), Icons.Rounded.Toll, brush = C.MintBrush, textColor = Color(0xFF032A1E)) { ctx.activity()?.let { vm.unlockDeep(it, look, "credit") } }
                 Spacer(Modifier.height(8.dp))
             }
-            BigButton("Unlock for ${prices[Products.DEEP_REPORT] ?: Products.fallbackPrices.getValue(Products.DEEP_REPORT)}", Modifier.fillMaxWidth(), Icons.Rounded.LockOpen, brush = C.GoldBrush, textColor = Color(0xFF3A2500)) {
+            BigButton(prices[Products.DEEP_REPORT]?.let { "Unlock for $it" } ?: "Unlock this report", Modifier.fillMaxWidth(), Icons.Rounded.LockOpen, brush = C.GoldBrush, textColor = Color(0xFF3A2500)) {
                 ctx.activity()?.let { vm.unlockDeep(it, look, "buy") }
             }
             Spacer(Modifier.height(8.dp))

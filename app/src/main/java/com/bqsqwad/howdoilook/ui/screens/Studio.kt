@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -85,7 +86,7 @@ fun StudioTab(vm: AppViewModel, nav: NavHostController) {
         }
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            QuickTool("Compare", "Pick the winner", Icons.Rounded.CompareArrows, C.Sky, Modifier.weight(1f)) { nav.navigate("compare") }
+            QuickTool("Compare", "Pick the winner", Icons.AutoMirrored.Rounded.CompareArrows, C.Sky, Modifier.weight(1f)) { nav.navigate("compare") }
             QuickTool("Rate now", "14 modes", Icons.Rounded.CameraAlt, C.Mint, Modifier.weight(1f)) { nav.rate() }
         }
         SectionTitle("Dress code guides")

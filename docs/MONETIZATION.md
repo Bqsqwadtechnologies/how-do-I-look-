@@ -20,11 +20,11 @@ Create these with **exactly** these IDs in Google Play Console (*Monetize → In
 
 | Product ID | Type (Play / Amazon) | Suggested price | What it does |
 |---|---|---|---|
-| `premium_lifetime` | One-time, non-consumable / Entitlement | $9.99 | No ads, all Pro modes, unlimited Deep Reports |
-| `remove_ads` | One-time, non-consumable / Entitlement | $2.99 | Removes ads only |
+| `premium_lifetime` | One-time, non-consumable / Entitlement | $9.99 | No ads, all Pro modes, unlimited Deep Reports, sharing |
+| `remove_ads` | One-time, non-consumable / Entitlement | $2.99 | Removes ads only (no sharing, no Pro modes) |
 | `deep_report` | Consumable / Consumable | $0.99 | One Deep Style Report |
 | `report_pack_5` | Consumable / Consumable | $2.99 | Five Deep Report credits |
 
-The app shows the store's localized price; the suggested prices are only fallbacks. Purchases are acknowledged/consumed in-app and restorable from **Me → Restore purchases**.
+The app only ever shows the real price you set in each store. While it loads it shows a small loader, never a made-up price. Purchases are acknowledged/consumed in-app and restorable from **Me → Restore purchases**.
 
 Amazon: download the Appstore authentication key (`AppstoreAuthenticationKey.pem`) from the Amazon console and save its contents as the `HDIL_AMAZON_KEY_PEM` secret.

@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -109,7 +110,7 @@ fun HomeTab(vm: AppViewModel, nav: NavHostController, onTab: (Int) -> Unit) {
 
         SectionTitle("Level up")
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            QuickTool("Compare looks", "Which one wins?", Icons.Rounded.CompareArrows, C.Sky, Modifier.weight(1f)) { nav.navigate("compare") }
+            QuickTool("Compare looks", "Which one wins?", Icons.AutoMirrored.Rounded.CompareArrows, C.Sky, Modifier.weight(1f)) { nav.navigate("compare") }
             QuickTool("Colour finder", "Your best shades", Icons.Rounded.Palette, C.Rose, Modifier.weight(1f)) { nav.navigate("quiz/undertone") }
         }
         Spacer(Modifier.height(12.dp))
@@ -199,7 +200,7 @@ fun PremiumStrip(onClick: () -> Unit) {
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text("Go Premium", style = MaterialTheme.typography.titleMedium, color = C.Gold)
-            Text("No ads · All Pro modes · Unlimited Deep Reports", style = MaterialTheme.typography.bodySmall, color = C.Text)
+            Text("No ads · All Pro modes · Unlimited reports · Sharing", style = MaterialTheme.typography.bodySmall, color = C.Text)
         }
         Icon(Icons.Rounded.ChevronRight, null, tint = C.Gold)
     }

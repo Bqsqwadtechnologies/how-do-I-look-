@@ -12,7 +12,7 @@ object Products {
     const val REPORT_PACK_5 = "report_pack_5"
     val entitlements = setOf(PREMIUM, REMOVE_ADS)
     val all = listOf(PREMIUM, REMOVE_ADS, DEEP_REPORT, REPORT_PACK_5)
-    val fallbackPrices = mapOf(PREMIUM to "$9.99", REMOVE_ADS to "$2.99", DEEP_REPORT to "$0.99", REPORT_PACK_5 to "$2.99")
+    // Prices are never hard-coded: the app shows only the price set in Play Console / Amazon.
 }
 
 sealed interface BillingEvent {
