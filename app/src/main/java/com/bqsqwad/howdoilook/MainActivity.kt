@@ -4,26 +4,20 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
-import androidx.compose.ui.Modifier
+import androidx.activity.viewModels
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.bqsqwad.howdoilook.core.ui.theme.HowDoILookTheme
-import com.bqsqwad.howdoilook.navigation.AppNavHost
-import dagger.hilt.android.AndroidEntryPoint
+import com.bqsqwad.howdoilook.ads.Ads
+import com.bqsqwad.howdoilook.ui.AppNav
+import com.bqsqwad.howdoilook.ui.theme.HdilTheme
 
-@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    private val vm: AppViewModel by viewModels()
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
+        splash.setKeepOnScreenCondition { vm.prefs.value == null }
         enableEdgeToEdge()
-        setContent {
-            HowDoILookTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    AppNavHost()
-                }
-            }
-        }
+        Ads.start(this)
+        setContent { HdilTheme { AppNav(vm) } }
     }
 }

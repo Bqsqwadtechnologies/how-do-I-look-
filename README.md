@@ -1,106 +1,42 @@
-# How Do I Look? Rate My Look
+# How Do I Look? ✨
 
-**Package:** `com.bqsqwad.howdoilook`  
-**Publisher:** BQ Sqwad Technologies  
-**Contact:** bqsqwadtechnologies@bqsqwadai.com
+**Your pocket stylist.** Snap a selfie or outfit and get an instant, kind style rating out of 10 — with a six-area breakdown, a vibe title, colour pairings and real tips to glow up.
 
-A fun, feel-good Android app where users take or pick a selfie or outfit photo and receive an entertaining style and presentation rating with kind, actionable tips. All photo processing happens on-device. Nothing is uploaded unless the user explicitly shares a result card.
+© 2026 BQ Sqwad Technologies. All rights reserved.
 
-## Features (v1.0)
+| | |
+|---|---|
+| Package | `com.bqsqwad.howdoilook` |
+| Stack | Kotlin · Jetpack Compose · Material 3 · ML Kit (on-device) · DataStore · AdMob + UMP · Google Play Billing 7 · Amazon Appstore SDK |
+| Min / target SDK | 26 / 36 |
+| Stores | `google` flavor (Play, `.aab`) and `amazon` flavor (Appstore, `.apk`) |
 
-- Home with big “Rate My Look” entry, daily streak, recent ratings, daily style tip
-- Rating modes: Selfie, Outfit, Hair, Makeup, Casual, Formal, Date Night, Interview
-- On-device analysis (ML Kit face detection, image labeling, selfie segmentation + lighting / framing / color / contrast)
-- Overall score out of 10 + sub-scores (grooming, outfit harmony, color match, confidence & pose, photo quality)
-- Kind, body-positive tips
-- Side-by-side Compare mode
-- Virtual Wardrobe (save, tag by occasion, favorites)
-- Style quiz → personal style profile
-- Share cards (photo optional)
-- Challenge a friend
-- Local history + progress charts
-- Color palette finder, idea boards, daily confidence challenge
-- Age gate (13+), privacy-first design
+## Features
+- **14 rating modes** — Selfie, Outfit, Hair, Makeup, Grooming, Casual, Formal, Interview, Party, Gym, plus Pro modes Date Night, Wedding Guest, Traditional/Owambe, Streetwear (unlock with Premium or a free rewarded-ad trial).
+- **On-device analysis** — ML Kit face detection & image labelling plus pixel analysis (light, clarity, colour, framing). Photos never leave the phone.
+- **Always encouraging** — scores 7.0–9.8, a vibe title, strengths, "glow-up" tips. Never harsh.
+- **Deep Style Report** (paid) — 7-day glow-up plan, colour pairings, accessory and pose advice.
+- **Lookbook** with filters, favourites, progress chart, streaks, 10 badges.
+- **Compare looks** head-to-head, area by area.
+- **Style Studio** — style-personality quiz, colour/undertone finder, dress-code guides (Interview, Owambe, Wedding, Date Night…).
+- **Share cards** (with or without your photo), daily tip, challenge and affirmation, daily reminder.
+- No login, no account. Delete all data in one tap.
 
-## Tech stack
+## Money
+See [docs/MONETIZATION.md](docs/MONETIZATION.md) — AdMob banner/interstitial/rewarded with consent, and four in-app products.
 
-- Kotlin, Jetpack Compose, Material 3
-- MVVM + Clean Architecture
-- Hilt, Room, DataStore, WorkManager, Navigation Compose
-- Gradle Version Catalog, modular structure (`app`, `core:*`, `feature:*`)
-- ML Kit (on-device)
-- AdMob (banner, native, interstitial, rewarded, app-open) with UMP consent
-- Baseline Profiles + Macrobenchmark module
-- ktlint + detekt
-
-**SDK:** compileSdk 36 · targetSdk 36 · minSdk 26
-
-## Getting started
-
-1. Clone the repo.
-2. Open in Android Studio (Otter / latest stable recommended).
-3. Let Gradle sync. The project uses a version catalog (`gradle/libs.versions.toml`).
-4. Run the `app` configuration on a device or emulator (API 26+).
-
-### Adding your real AdMob IDs
-
-All test IDs live in one place:
-
-```
-core/ads/src/main/java/.../ads_config.kt  (or resources)
-```
-
-Replace the test unit IDs with your production ones. Never hard-code real IDs elsewhere.
-
-### Logo
-
-Place your 1024×1024 transparent `logo.png` (and optional mono version) in:
-
-```
-branding/logo/
-```
-
-Then run:
-
+## Build
 ```bash
-./gradlew generateAppIcons
+./gradlew assembleGoogleDebug          # debug APK
+./gradlew testGoogleDebugUnitTest      # tests
+./gradlew recordRoborazziGoogleDebug   # re-render app/screenshots
 ```
+Releases: GitHub → **Actions** → *Release – Google Play* or *Release – Amazon Appstore* → **Run workflow** → enter version name & version code. See [docs/RELEASE.md](docs/RELEASE.md).
 
-(or let the GitHub Action do it). Every launcher, notification, splash and in-app logo updates automatically.
+## Screenshots
+| | | | |
+|---|---|---|---|
+| ![](app/screenshots/01_onboarding.png) | ![](app/screenshots/02_home.png) | ![](app/screenshots/04_result.png) | ![](app/screenshots/06_studio.png) |
+| ![](app/screenshots/07_lookbook.png) | ![](app/screenshots/08_profile.png) | ![](app/screenshots/09_premium.png) | ![](app/screenshots/10_compare_looks.png) |
 
-### Signing
-
-Release builds read keystore details from environment variables / `keystore.properties`:
-
-- `KEYSTORE_PATH`
-- `KEYSTORE_PASSWORD`
-- `KEY_ALIAS`
-- `KEY_PASSWORD`
-
-A release keystore is generated during setup (see chat / secrets). **Back it up securely.** Enroll in Play App Signing.
-
-## Legal pages (GitHub Pages)
-
-Enabled from the `/docs` folder:
-
-- https://bqsqwadtechnologies.github.io/how-do-I-look-/
-- https://bqsqwadtechnologies.github.io/how-do-I-look-/privacy.html
-- https://bqsqwadtechnologies.github.io/how-do-I-look-/terms.html
-
-Linked from in-app Settings.
-
-## CI
-
-- `debug.yml` – builds debug APK on every push, uploads artifact
-- `release.yml` – signed APK + AAB on tag or manual dispatch, runs lint / ktlint / detekt / unit tests first
-
-## Architecture notes
-
-- Photos never leave the device.
-- Every score screen shows the disclaimer: “for fun and style inspiration only, not a measure of your worth or attractiveness”.
-- Camera permission requested only when needed; gallery uses the system Photo Picker.
-- Ads follow the strict placement map in the project brief (no ads on camera, analysis, onboarding, legal).
-
-## License
-
-Proprietary – BQ Sqwad Technologies. All rights reserved.
+Privacy policy: https://bqsqwadtechnologies.github.io/privacy-policy-/how-do-i-look.html · Support: bqsqwadtechnologies@bqsqwadai.com

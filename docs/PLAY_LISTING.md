@@ -1,60 +1,42 @@
-# Play Store Listing – How Do I Look?
+# Store listing — How Do I Look?
 
-## Title (30 chars max)
-How Do I Look? Rate My Look
+**App name:** How Do I Look? – Style Rating
+**Short description (≤80):** Rate your selfie & outfit out of 10. Kind scores, real tips, private on-device AI.
 
-## Short description (80 chars)
-Fun style ratings & tips from your selfies — all processed on your device.
+**Full description:**
 
-## Full description
-How Do I Look? is a feel-good app that gives you an entertaining style and presentation rating from a selfie or outfit photo, plus kind, practical tips.
+Wondering how you look before you step out? Snap a selfie or full outfit and How Do I Look? gives you an instant, kind style rating out of 10 — plus the tips to shine even brighter.
 
-**What you get**
-• Rate Selfie, Outfit, Hair, Makeup, Casual, Formal, Date Night or Interview looks  
-• Overall score out of 10 plus clear sub-scores  
-• Specific, body-positive suggestions (lighting, colour, framing, pose)  
-• Save looks to your private Wardrobe and track progress over time  
-• Side-by-side Compare mode  
-• Style quiz and daily confidence challenges  
-• Beautiful share cards (you can hide the photo)
+✨ 14 MODES FOR EVERY MOMENT
+Selfie, Outfit, Hair, Makeup, Grooming, Casual, Formal, Job Interview, Party, Gym — and Pro modes for Date Night, Wedding Guest, Traditional & Owambe, and Streetwear.
 
-**Privacy first**
-Photos are analysed entirely on your phone. Nothing is uploaded unless you choose to share a result card. No account required.
+📊 A REAL BREAKDOWN
+Every look is scored on lighting, clarity, colour harmony, framing & pose, confidence and style match, with a vibe title, your strengths and simple glow-up tips.
 
-**For fun only**
-Every score is labelled: “for fun and style inspiration only — not a measure of your worth or attractiveness.”
+💎 DEEP STYLE REPORT
+Unlock a 7-day glow-up plan, perfect colour pairings, accessory and pose advice for any look.
 
-Made by BQ Sqwad Technologies.
+🎨 STYLE STUDIO
+Find your style personality, discover your colour undertone, and follow dress-code guides for interviews, weddings, owambe parties and date nights.
 
-## Keywords
-style, selfie, outfit, rating, look, fashion, grooming, confidence, tips, wardrobe, makeup, hair
+📸 LOOKBOOK & PROGRESS
+Save your looks, favourite the best, compare two looks head-to-head, track your score trend, keep a daily streak and collect badges.
 
-## Release notes (1.0.0)
-First release: on-device style ratings, wardrobe, history, tips, and share cards. All analysis stays on your device.
+💙 ALWAYS POSITIVE
+We celebrate you. Scores are encouraging — never harsh — and every result shows what's already working.
 
----
+🔒 PRIVATE BY DESIGN
+Photos are analysed on your phone and never uploaded. No sign-up, no account. Delete everything in one tap.
 
-## Data safety form answers (summary)
-- **Photos**: Processed on-device only. Not collected or shared by us.
-- **Advertising ID**: Used by AdMob for ads (with consent where required).
-- **App activity / diagnostics**: Optional via AdMob / Crashlytics only after consent.
-- **Data encryption in transit**: Yes (for ad requests).
-- **Users can request deletion**: Yes – Clear all data in Settings; photos never leave the device.
-- **Children**: Not directed at children under 13. Age gate present.
+Scores and tips are for fun and style inspiration only — not professional advice or a measure of anyone's worth.
 
-## Content rating
-Questionnaire answers should result in **Everyone** or **Teen** depending on final questionnaire. App is entertainment / lifestyle, no violence, no sexual content, no user-generated public content.
-Age gate enforces 13+.
+Free with ads. Optional one-time purchases: Premium Lifetime, Remove Ads, Deep Report credits.
 
-## Pre-launch checklist
-- [ ] Replace test AdMob IDs with production IDs in AdsConfig
-- [ ] Upload final 1024×1024 logo and run icon generation
-- [ ] Add KEYSTORE_* secrets to GitHub Actions
-- [ ] Enable GitHub Pages from /docs
-- [ ] Test age gate, camera permission, gallery picker, offline behaviour
-- [ ] Verify no ads on camera / analysis / onboarding / legal
-- [ ] Run lint, ktlint, detekt, unit tests
-- [ ] Generate signed AAB and upload to Play Console internal testing
-- [ ] Complete Data safety and Content rating questionnaires
-- [ ] Enroll in Play App Signing
-- [ ] Back up the release keystore offline
+© 2026 BQ Sqwad Technologies · bqsqwadtechnologies@bqsqwadai.com
+Privacy: https://bqsqwadtechnologies.github.io/privacy-policy-/how-do-i-look.html
+
+## Play Console answers
+- **Category:** Lifestyle (or Beauty). **Content rating:** Everyone/Teen questionnaire — no violence, no user-to-user chat. Target audience 13+.
+- **Contains ads:** Yes. **In-app purchases:** Yes.
+- **Data safety:** Photos processed on device only, not collected. Device/advertising ID collected by AdMob for advertising & analytics (shared with Google). Purchase history handled by Google Play. No account, data deletable in-app.
+- **Graphics:** `store/icon_512.png`, `store/feature_graphic_1024x500.png`; phone screenshots in `app/screenshots/` (replace demo portraits with real-photo captures from a device for best conversion).
