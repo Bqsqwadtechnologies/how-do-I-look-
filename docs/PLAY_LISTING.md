@@ -32,7 +32,7 @@ Scores and tips are for fun and style inspiration only — not professional advi
 
 Free with ads. Optional one-time purchases: Premium Lifetime, Remove Ads, Deep Report credits.
 
-© 2026 BQ Sqwad Technologies · bqsqwadtechnologies@bqsqwadai.com
+© 2026 BQ Sqwad Technologies · bqsqwadtechnologies@bqsqwad.com
 Privacy: https://bqsqwadtechnologies.github.io/privacy-policy-/how-do-i-look.html
 
 ## Play Console answers

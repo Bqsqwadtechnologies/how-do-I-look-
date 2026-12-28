@@ -41,7 +41,7 @@ import com.bqsqwad.howdoilook.ui.components.*
 import com.bqsqwad.howdoilook.ui.theme.C
 import java.util.Calendar
 
-const val SUPPORT_EMAIL = "bqsqwadtechnologies@bqsqwadai.com"
+const val SUPPORT_EMAIL = "bqsqwadtechnologies@bqsqwad.com"
 const val PRIVACY_URL = "https://bqsqwadtechnologies.github.io/privacy-policy-/how-do-i-look.html"
 
 @Composable

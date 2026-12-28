@@ -39,4 +39,4 @@ Releases: GitHub → **Actions** → *Release – Google Play* or *Release – A
 | ![](app/screenshots/01_onboarding.png) | ![](app/screenshots/02_home.png) | ![](app/screenshots/04_result.png) | ![](app/screenshots/06_studio.png) |
 | ![](app/screenshots/07_lookbook.png) | ![](app/screenshots/08_profile.png) | ![](app/screenshots/09_premium.png) | ![](app/screenshots/10_compare_looks.png) |
 
-Privacy policy: https://bqsqwadtechnologies.github.io/privacy-policy-/how-do-i-look.html · Support: bqsqwadtechnologies@bqsqwadai.com
+Privacy policy: https://bqsqwadtechnologies.github.io/privacy-policy-/how-do-i-look.html · Support: bqsqwadtechnologies@bqsqwad.com
